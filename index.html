@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO 基础标签 -->
+    <meta name="robots" content="index,follow">
+    <meta name="bingbot" content="index,follow">
+    <meta name="description" content="www.17c.在线观看作为新一代智能视频创作工具，涵盖一键成片、自动字幕、智能剪辑等核心功能，依托深度学习技术大幅降低视频制作门槛，帮助自媒体运营者与营销团队高效产出优质视频内容，立即体验智能化创作流程，快速提升内容生产力。">
+    <meta name="keywords" content="www.17c.在线观看, 智能视频剪辑, 一键成片, 自动字幕, AI视频生成, 视频创作工具, 云端渲染, 视频编辑软件">
+    <!-- 网站图标与统计 -->
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+    <title>www.17c.在线观看_智能剪辑创作工具_批量生成</title>
+    <style>
+        /* ============ 全局CSS变量 ============ */
+        :root {
+            --primary: #6C5CE7;
+            --primary-light: #A29BFE;
+            --primary-dark: #4A3FBF;
+            --accent: #00B894;
+            --accent-light: #55EFC4;
+            --bg-start: #F0F0FF;
+            --bg-end: #E8F4FD;
+            --card-bg: rgba(255, 255, 255, 0.75);
+            --card-border: rgba(255, 255, 255, 0.4);
+            --text-dark: #2D3436;
+            --text-gray: #636E72;
+            --text-light: #B2BEC3;
+            --radius-lg: 24px;
+            --radius-pill: 70px;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 14px 40px rgba(108, 92, 231, 0.18);
+            --navbar-height: 64px;
+            --transition: all 0.3s ease;
+        }
+        /* ============ 基础重置 ============ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+            font-size: 17px;
+            line-height: 1.9;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+        /* 粒子背景画布 */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+        /* ============ 固定导航栏 ============ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--navbar-height);
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+        }
+        .navbar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            height: 100%;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            height: 42px;
+            text-decoration: none;
+        }
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .logo-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: #fff;
+        }
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+        .navbar-menu {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+        }
+        .navbar-menu a {
+            text-decoration: none;
+            color: var(--text-gray);
+            font-size: 15px;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 6px 4px;
+            position: relative;
+        }
+        .navbar-menu a:hover {
+            color: var(--primary);
+        }
+        .navbar-menu a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+        .navbar-menu a:hover::after {
+            width: 100%;
+        }
+        /* 移动端导航汉堡 */
+        .navbar-toggle {
+            display: none;
+            width: 32px;
+            height: 32px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+        }
+        .navbar-toggle span {
+            display: block;
+            height: 2px;
+            width: 100%;
+            background: var(--text-dark);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+        /* ============ Banner ============ */
+        .banner {
+            min-height: 600px;
+            height: 65vh;
+            padding-top: var(--navbar-height);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(120deg, #EEE9FF 0%, #E0F0FF 60%, #D5FFEF 100%);
+        }
+        .banner-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .banner-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.5;
+            animation: glowFloat 8s ease-in-out infinite alternate;
+        }
+        .banner-glow-1 {
+            width: 300px;
+            height: 300px;
+            background: var(--primary-light);
+            top: -80px;
+            left: -60px;
+        }
+        .banner-glow-2 {
+            width: 360px;
+            height: 360px;
+            background: var(--accent-light);
+            bottom: -110px;
+            right: -50px;
+            animation-delay: -4s;
+        }
+        @keyframes glowFloat {
+            0% {
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                transform: translateY(-30px) scale(1.1);
+            }
+        }
+        .banner-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            width: 100%;
+        }
+        .banner-left {
+            flex: 1;
+            max-width: 540px;
+        }
+        .banner-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 30px;
+            padding: 8px 18px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--primary-dark);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 20px;
+            backdrop-filter: blur(4px);
+        }
+        .banner-tag svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--primary);
+        }
+        .banner-title {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 800;
+            color: var(--text-dark);
+            line-height: 1.2;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+        .banner-desc {
+            color: var(--text-gray);
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 24px;
+            max-width: 460px;
+        }
+        .banner-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+        .banner-tags .tag {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(108, 92, 231, 0.2);
+            border-radius: 30px;
+            padding: 6px 16px;
+            font-size: 13px;
+            color: var(--text-gray);
+            font-weight: 500;
+            backdrop-filter: blur(4px);
+        }
+        .banner-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border-radius: 50px;
+            padding: 12px 28px;
+            font-size: 15px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(108, 92, 231, 0.3);
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(108, 92, 231, 0.35);
+        }
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.6);
+            color: var(--text-dark);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            backdrop-filter: blur(4px);
+        }
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-sm);
+        }
+        /* Banner右侧电脑窗口 */
+        .banner-right {
+            flex: 1;
+            max-width: 560px;
+            display: flex;
+            justify-content: center;
+        }
+        .computer-window {
+            width: 100%;
+            max-width: 520px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            border: 2px solid #2D3436;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+            backdrop-filter: blur(8px);
+            transition: var(--transition);
+        }
+        .window-topbar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f2f6;
+            padding: 12px 16px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .window-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .window-dot.red {
+            background: #FF6B6B;
+        }
+        .window-dot.yellow {
+            background: #FFD93D;
+        }
+        .window-dot.green {
+            background: #6BCB77;
+        }
+        .window-title {
+            margin-left: 8px;
+            font-size: 13px;
+            color: var(--text-gray);
+            font-weight: 500;
+            flex: 1;
+            text-align: center;
+            margin-right: 40px;
+        }
+        .window-body {
+            display: flex;
+            align-items: stretch;
+            padding: 20px 16px;
+            gap: 16px;
+            background: linear-gradient(135deg, #f8f9fe, #eef2ff);
+        }
+        .window-left {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 90px;
+            flex-shrink: 0;
+        }
+        .window-app-icon {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .window-app-icon svg {
+            width: 26px;
+            height: 26px;
+            fill: #fff;
+        }
+        .window-app-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-dark);
+            text-align: center;
+        }
+        .window-middle {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .window-stats {
+            flex-shrink: 0;
+            width: 100px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .stat-item {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+            padding: 8px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+        .stat-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-gray);
+            margin-top: 2px;
+        }
+        /* ============ 核心优势 ============ */
+        .section {
+            padding: 100px 0;
+            position: relative;
+            z-index: 1;
+        }
+        .section-head {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+        .section-head h2 {
+            font-size: clamp(28px, 4vw, 38px);
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+        .section-head .subtitle {
+            font-size: 16px;
+            color: var(--text-gray);
+            max-width: 640px;
+            margin: 0 auto;
+        }
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .advantage-card {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-pill);
+            padding: 36px 32px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .advantage-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-light);
+            box-shadow: var(--shadow-hover);
+        }
+        .advantage-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+        }
+        .advantage-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: #fff;
+        }
+        .advantage-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+        .advantage-card p {
+            font-size: 15px;
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+        /* ============ 精选视频 ============ */
+        .video-section {
+            background: #ffffff;
+            padding: 100px 0;
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .video-card {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--card-border);
+            transition: var(--transition);
+        }
+        .video-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary-light);
+        }
+        .video-thumbnail {
+            height: 190px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .video-category {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(0, 0, 0, 0.45);
+            color: #fff;
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 12px;
+            backdrop-filter: blur(4px);
+        }
+        .play-btn {
+            width: 52px;
+            height: 52px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .play-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--primary);
+            margin-left: 2px;
+        }
+        .play-btn:hover {
+            transform: scale(1.1);
+        }
+        .video-duration {
+            position: absolute;
+            right: 12px;
+            bottom: 12px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            border-radius: 12px;
+            padding: 2px 10px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .video-info {
+            padding: 18px 20px 20px;
+        }
+        .video-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .video-desc {
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+        .video-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+        .video-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .video-tags .tag {
+            background: #f0f0f0;
+            border-radius: 16px;
+            padding: 2px 12px;
+            font-size: 12px;
+            color: var(--text-gray);
+        }
+        .video-tags .tag-video {
+            background: var(--primary);
+            color: #fff;
+            border-radius: 16px;
+            padding: 2px 12px;
+            font-size: 12px;
+        }
+        /* ============ 相关资讯 ============ */
+        .news-section {
+            background: var(--bg-end);
+            padding: 100px 0;
+        }
+        .news-head-divider {
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+            margin: 16px auto 0;
+            border-radius: 4px;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            grid-auto-rows: 1fr;
+        }
+        .news-card {
+            background: rgba(255, 255, 255, 0.75);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--card-border);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            min-height: 240px;
+        }
+        .news-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary-light);
+        }
+        .news-date {
+            font-size: 13px;
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+        .news-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        .news-excerpt {
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 16px;
+            flex: 1;
+        }
+        .news-link {
+            margin-top: auto;
+            font-size: 14px;
+            color: var(--primary);
+            font-weight: 500;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .news-link:hover {
+            color: var(--primary-dark);
+            letter-spacing: 0.5px;
+        }
+        /* ============ FAQ ============ */
+        .faq-section {
+            background: #fff;
+            padding: 100px 0;
+        }
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .faq-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            overflow: hidden;
+        }
+        .faq-card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-light);
+            transform: translateY(-3px);
+        }
+        .faq-question {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 22px 24px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .faq-question .faq-icon {
+            width: 22px;
+            font-size: 18px;
+            color: var(--primary);
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+        .faq-question h3 {
+            flex: 1;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            line-height: 1.4;
+        }
+        .faq-question .faq-toggle {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-gray);
+            transition: var(--transition);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            border-top: 0 solid var(--primary-light);
+        }
+        .faq-card.active .faq-answer {
+            max-height: 600px;
+            border-top-width: 1px;
+            border-top-color: rgba(108, 92, 231, 0.15);
+        }
+        .faq-card.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+        .faq-answer-inner {
+            padding: 18px 24px 24px;
+            font-size: 15px;
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+        .faq-answer-inner ul {
+            margin-left: 16px;
+        }
+        .faq-answer-inner li {
+            margin-bottom: 6px;
+        }
+        /* ============ 评论留言 ============ */
+        .comment-section {
+            background: var(--bg-start);
+            padding: 100px 0;
+        }
+        .comment-head-divider {
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+            margin: 16px auto 0;
+            border-radius: 4px;
+        }
+        .comment-container {
+            display: flex;
+            gap: 32px;
+            margin-top: 48px;
+        }
+        .comment-form-wrap {
+            flex: 0 0 320px;
+        }
+        .comment-form-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--card-border);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+        .comment-form-card input,
+        .comment-form-card textarea {
+            width: 100%;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 14px;
+            padding: 12px 16px;
+            font-size: 14px;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+            outline: none;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+        .comment-form-card input:focus,
+        .comment-form-card textarea:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.1);
+        }
+        .comment-form-card textarea {
+            min-height: 120px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+        .comment-form-card .btn {
+            width: 100%;
+            justify-content: center;
+        }
+        .comment-list-wrap {
+            flex: 1;
+            min-width: 0;
+        }
+        .comment-list {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--card-border);
+            padding: 24px;
+            max-height: 600px;
+            overflow-y: auto;
+            box-shadow: var(--shadow-sm);
+            scrollbar-width: thin;
+        }
+        .comment-card {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 14px;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .comment-card:hover {
+            box-shadow: var(--shadow-sm);
+        }
+        .comment-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .comment-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+            flex-shrink: 0;
+        }
+        .comment-username {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        .comment-time {
+            margin-left: auto;
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        .comment-tags {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+        .comment-tags .tag {
+            font-size: 11px;
+            padding: 2px 10px;
+            background: #f0f0f0;
+            color: var(--text-gray);
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .comment-text {
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        .comment-footer {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--text-light);
+        }
+        .comment-footer .reply-btn {
+            background: none;
+            border: none;
+            font-size: 13px;
+            color: var(--primary);
+            cursor: pointer;
+            padding: 0;
+        }
+        .comment-more {
+            text-align: center;
+            padding: 14px 0 4px;
+            color: var(--text-gray);
+            font-size: 13px;
+        }
+        .comment-more svg {
+            width: 16px;
+            height: 16px;
+            vertical-align: middle;
+        }
+        /* ============ 页脚 ============ */
+        .footer {
+            background: #1A1A2E;
+            color: #A0A0B0;
+            padding: 50px 0 30px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .footer-copyright {
+            font-size: 14px;
+            line-height: 2;
+            color: #A0A0B0;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        .footer-links a {
+            color: #A0A0B0;
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+        .footer-links a:hover {
+            color: #fff;
+        }
+        .footer-divider {
+            width: 80%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.06);
+            margin: 16px auto;
+        }
+        .footer-disclaimer {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        /* ============ 响应式适配 ============ */
+        @media (max-width: 1024px) {
+            .advantage-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .video-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .banner-inner {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 40px;
+                padding-bottom: 40px;
+            }
+            .banner-left {
+                max-width: 100%;
+            }
+            .banner-tags {
+                justify-content: center;
+            }
+            .banner-buttons {
+                justify-content: center;
+            }
+            .banner {
+                height: auto;
+                padding-bottom: 60px;
+            }
+            .banner-right {
+                max-width: 100%;
+            }
+            .comment-container {
+                flex-direction: column;
+            }
+        }
+        @media (max-width: 768px) {
+            .navbar-menu {
+                display: none;
+            }
+            .navbar-toggle {
+                display: flex;
+            }
+            .navbar-menu.open {
+                display: flex;
+                position: absolute;
+                top: var(--navbar-height);
+                left: 0;
+                width: 100%;
+                background: #fff;
+                flex-direction: column;
+                padding: 16px 24px;
+                box-shadow: var(--shadow-md);
+                gap: 12px;
+            }
+            .advantage-grid {
+                grid-template-columns: 1fr;
+            }
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            .section {
+                padding: 64px 0;
+            }
+            .video-section,
+            .news-section,
+            .faq-section,
+            .comment-section {
+                padding: 64px 0;
+            }
+            .comment-form-wrap {
+                flex: 1 0 auto;
+            }
+            .footer-inner {
+                padding: 0 16px;
+            }
+        }
+        /* 滚动条美化 */
+        .comment-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .comment-list::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .comment-list::-webkit-scrollbar-thumb {
+            background: var(--primary-light);
+            border-radius: 6px;
+        }
+        /* 淡入动画 */
+        .fade-in {
+            animation: fadeIn 0.8s ease forwards;
+            opacity: 0;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 粒子背景 -->
+    <canvas id="particles-canvas"></canvas>
+    <!-- ==================== 固定导航栏 ==================== -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-inner">
+            <a href="#" class="navbar-logo" aria-label="AI视频软件首页">
+                <span class="logo-icon">
+                    <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/><rect x="2" y="3" width="4" height="18" rx="1"/></svg>
+                </span>
+                <span class="logo-text">AI视频软件</span>
+            </a>
+            <button class="navbar-toggle" id="navToggle" aria-label="菜单">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="navbar-menu" id="navMenu">
+                <li><a href="#banner">首页</a></li>
+                <li><a href="#section-advantage">核心优势</a></li>
+                <li><a href="#section-video">精选视频</a></li>
+                <li><a href="#section-news">相关资讯</a></li>
+                <li><a href="#section-faq">常见问题</a></li>
+                <li><a href="#section-comment">评论</a></li>
+            </ul>
+        </div>
+    </nav>
+    <!-- ==================== 首屏Banner ==================== -->
+    <section class="banner" id="banner">
+        <div class="banner-particles">
+            <div class="banner-glow banner-glow-1"></div>
+            <div class="banner-glow banner-glow-2"></div>
+        </div>
+        <div class="banner-inner">
+            <div class="banner-left">
+                <div class="banner-tag">
+                    <svg viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg>
+                    全新AI视频创作引擎
+                </div>
+                <h1 class="banner-title">让视频创作<br>真正智能起来</h1>
+                <p class="banner-desc">
+                    基于深度学习技术，从文案到成片一站式完成，AI自动匹配镜头、配乐与转场，让每个人都能轻松产出专业级视频内容。
+                </p>
+                <div class="banner-tags">
+                    <span class="tag">AI剪辑</span>
+                    <span class="tag">自动字幕</span>
+                    <span class="tag">云端渲染</span>
+                    <span class="tag">多语言互译</span>
+                </div>
+                <div class="banner-buttons">
+                    <a href="#section-advantage" class="btn btn-primary">免费体验</a>
+                    <a href="#section-video" class="btn btn-outline">观看教程</a>
+                </div>
+            </div>
+            <div class="banner-right">
+                <div class="computer-window">
+                    <div class="window-topbar">
+                        <span class="window-dot red"></span>
+                        <span class="window-dot yellow"></span>
+                        <span class="window-dot green"></span>
+                        <span class="window-title">AI视频软件 · 工作台</span>
+                    </div>
+                    <div class="window-body">
+                        <div class="window-left">
+                            <div class="window-app-icon">
+                                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                            <span class="window-app-name">AI 剪辑台</span>
+                        </div>
+                        <div class="window-middle">
+                            <svg width="140" height="140" viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="50" fill="none" stroke="#e0e0e0" stroke-width="8"/>
+                                <circle cx="60" cy="60" r="50" fill="none" stroke="#6C5CE7" stroke-width="8" stroke-dasharray="282.7" stroke-dashoffset="70" stroke-linecap="round"/>
+                                <text x="60" y="56" text-anchor="middle" font-size="20" font-weight="700" fill="#2D3436">75%</text>
+                                <text x="60" y="78" text-anchor="middle" font-size="10" fill="#B2BEC3">完成度</text>
+                            </svg>
+                        </div>
+                        <div class="window-stats">
+                            <div class="stat-item"><div class="stat-value">12</div><div class="stat-label">视频</div></div>
+                            <div class="stat-item"><div class="stat-value">0.5h</div><div class="stat-label">渲染时间</div></div>
+                            <div class="stat-item"><div class="stat-value">4K</div><div class="stat-label">分辨率</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ==================== 核心优势 ==================== -->
+    <section class="section" id="section-advantage">
+        <div class="container">
+            <div class="section-head">
+                <h2>为什么选择 AI视频软件？</h2>
+                <p class="subtitle">六大核心能力，重新定义视频创作效率</p>
+            </div>
+            <div class="advantage-grid">
+                <!-- 卡片1 -->
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24"><path d="M9 11H6a2 2 0 00-2 2v5h5v-7zm0-3L4 4h3l5 4-5 4V8zm10 0V4h-5v4h5zm2 3h-5v7h5a2 2 0 002-2v-3a2 2 0 00-2-2z"/></svg>
+                    </div>
+                    <h3>智能剪辑系统</h3>
+                    <p>AI自动识别最佳镜头片段，智能拼接、节奏流畅自然，每一帧都恰到好处，告别手动逐帧剪辑。</p>
+                </div>
+                <!-- 卡片2 -->
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 18a8 8 0 01-8-8 8 8 0 018-8 8 8 0 018 8 8 8 0 01-8 8z"/><path d="M12 6a6 6 0 100 12 6 6 0 000-12zm0 10a4 4 0 11-4-4 4 4 0 014 4z"/></svg>
+                    </div>
+                    <h3>精准自动字幕</h3>
+                    <p>深度学习语音识别模型，准确率高达97%，支持普通话、粤语及多国外语自动转写，且智能断句。</p>
+                </div>
+                <!-- 卡片3 -->
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24"><path d="M11 7L3 12l8 5v-3.5c4 0 6.5.5 10 3.5-1.5-4.5-4-7.5-10-7.5V7z"/></svg>
+                    </div>
+                    <h3>一键生成大片</h3>
+                    <p>输入一句文案，自动匹配素材、配乐、音效与转场，最快30秒生成一支60秒完整成片。</p>
+                </div>
+                <!-- 卡片4 -->
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12.65 15.67a7 7 0 01-1.3.33c-1.9.2-3.8-.4-5.3-1.9-.9-.9-1.4-2.1-1.5-3.3C4.4 7.4 7 4.8 10.5 4.8c1.3 0 2.5.5 3.4 1.4 1 1 1.5 2.2 1.5 3.5v.6c0 1-.2 2-.7 2.8-.4.7-1.1 1.3-1.9 1.7a5 5 0 00-2.8 1.1l2 2.9c.7-.5 1.5-.9 2.3-1.1l1.6 1.6c.3-.3.6-.5.9-.7l.8.8c.3-.2.6-.4.8-.7l1.6 1.6c.2-.2.4-.3.6-.5l.7.7c.3-.2.5-.4.7-.6l.9.8c.2-.2.3-.4.5-.6l1.6 1.6c.3-.3.5-.6.7-.9l.6.6a5 5 0 001.2-2.4l-1.8-1.8c-.3.3-.7.5-1 .6l-.7-.7c.3-.3.6-.6 1-.8l-.7-.7c-.3.3-.7.5-1.1.6l-.8-.8c.3-.3.7-.5 1-.7l-.7-.7c-.3.3-.6.6-.9.9l-1.7-1.7a5 5 0 001.5-3.4v-.7c0-1.7-.7-3.3-1.9-4.5-1.3-1.3-3-2-4.9-2-3.5 0-6.3 2.8-6.3 6.3 0 .8.2 1.6.5 2.3l12.8-12.8z"/></svg>
+                    </div>
+                    <h3>多语言互译</h3>
+                    <p>支持15种语言矩阵无缝互译，字幕翻译与语音合成一步到位，轻松制作覆盖全球的国际化视频内容。</p>
+                </div>
+                <!-- 卡片5 -->
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 01-7 7v3l-3-3 3-3v3a5 5 0 005-5h2zm-9 0a2 2 0 100-4 2 2 0 000 4zm2-9l3 3-3 3V3zM5 12a5 5 0 005 5v3l-3-3 3-3v3a5 5 0 01-5-5H3a7 7 0 007 7"/></svg>
+                    </div>
+                    <h3>云端极速渲染</h3>
+                    <p>分布式渲染集群加持，4K超清视频导出无需排队等待，渲染速度相比本地提升5倍以上。</p>
+                </div>
+                <!-- 卡片6 -->
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 00-2 2v16a2 2 0 002 2h16a2 2 0 002-2V4a2 2 0 00-2-2zm-9 12V7.5L16 9.5 11 14z"/></svg>
+                    </div>
+                    <h3>海量版权素材</h3>
+                    <p>内置千万级正版视频素材、音乐音效与精美模板，全部商用无忧，创作灵感永不枯竭。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ==================== 精选视频 ==================== -->
+    <section class="video-section" id="section-video">
+        <div class="container">
+            <div class="section-head">
+                <h2>精选视频 <span style="color:var(--primary);">教程</span> 灵感</h2>
+                <p class="subtitle">从入门到进阶，助你快速掌握AI视频创作</p>
+            </div>
+            <div class="video-grid">
+                <!-- 视频卡片1 -->
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                        <div class="video-category"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg> 新手入门</div>
+                        <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+                        <span class="video-duration">12:30</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">AI视频创作零基础入门指南</h3>
+                        <p class="video-desc">从软件下载到首个成片输出，带你快速熟悉核心界面与基础操作。</p>
+                        <div class="video-meta"><span>1.2万播放</span><span>点赞 860</span></div>
+                        <div class="video-tags"><span class="tag-video">入门</span><span class="tag">AI剪辑</span><span class="tag">新手</span></div>
+                    </div>
+                </div>
+                <!-- 视频卡片2 -->
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                        <div class="video-category"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg> 进阶技巧</div>
+                        <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+                        <span class="video-duration">18:45</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">如何用AI工具批量生成短视频</h3>
+                        <p class="video-desc">揭秘批量成片矩阵策略，通过AI工作流一天产出20条高质量短视频。</p>
+                        <div class="video-meta"><span>3.8万播放</span><span>点赞 2.1k</span></div>
+                        <div class="video-tags"><span class="tag-video">进阶</span><span class="tag">批量</span><span class="tag">工作流</span></div>
+                    </div>
+                </div>
+                <!-- 视频卡片3 -->
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                        <div class="video-category"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg> 字幕翻译</div>
+                        <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+                        <span class="video-duration">09:20</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">智能字幕与多语言翻译实操</h3>
+                        <p class="video-desc">精准语音转写，配合自动翻译引擎，让你的视频轻松走向海外市场。</p>
+                        <div class="video-meta"><span>6800播放</span><span>点赞 530</span></div>
+                        <div class="video-tags"><span class="tag-video">字幕</span><span class="tag">翻译</span><span class="tag">多语言</span></div>
+                    </div>
+                </div>
+                <!-- 视频卡片4 -->
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                        <div class="video-category"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg> 数字人</div>
+                        <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+                        <span class="video-duration">15:10</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">AI数字人播报视频制作全流程</h3>
+                        <p class="video-desc">详解数字人形象定制、驱动技术，以及播报视频的高效创作流程。</p>
+                        <div class="video-meta"><span>9500播放</span><span>点赞 740</span></div>
+                        <div class="video-tags"><span class="tag-video">数字人</span><span class="tag">播报</span></div>
+                    </div>
+                </div>
+                <!-- 视频卡片5 -->
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #fa709a, #fee140);">
+                        <div class="video-category"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg> 创意玩法</div>
+                        <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+                        <span class="video-duration">11:55</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">用AI将老照片修复为动态视频</h3>
+                        <p class="video-desc">利用深度学习技术，让泛黄的老照片中人物动起来，唤醒珍贵记忆。</p>
+                        <div class="video-meta"><span>2.3万播放</span><span>点赞 1.8k</span></div>
+                        <div class="video-tags"><span class="tag-video">创意</span><span class="tag">老照片</span><span class="tag">AI修复</span></div>
+                    </div>
+                </div>
+                <!-- 视频卡片6 -->
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #a18cd1, #fbc2eb);">
+                        <div class="video-category"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg> 视觉特效</div>
+                        <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+                        <span class="video-duration">22:18</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">AI视频风格迁移与视觉特效</h3>
+                        <p class="video-desc">一键将实拍画面转化为油彩、动漫、水墨等艺术风格，打造视觉奇观。</p>
+                        <div class="video-meta"><span>1.1万播放</span><span>点赞 920</span></div>
+                        <div class="video-tags"><span class="tag-video">特效</span><span class="tag">风格迁移</span><span class="tag">艺术</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ==================== 相关资讯 ==================== -->
+    <section class="news-section" id="section-news">
+        <div class="container">
+            <div class="section-head">
+                <h2>相关资讯</h2>
+                <p class="subtitle">追踪AI视频前沿动态，洞悉行业发展趋势</p>
+                <div class="news-head-divider"></div>
+            </div>
+            <div class="news-grid">
+                <!-- 资讯卡片1 -->
+                <article class="news-card">
+                    <span class="news-date">2026-02-18</span>
+                    <h3 class="news-title">2026年AI视频生成技术迎来新突破，文本直出4K影片成为现实</h3>
+                    <p class="news-excerpt">最新一代AI视频生成模型在语义理解与画面一致性上取得跨越式进展，用户仅需输入一段自然语言描述，即可获得拥有影院级质感的4K视频序列。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+                <!-- 资讯卡片2 -->
+                <article class="news-card">
+                    <span class="news-date">2026-02-12</span>
+                    <h3 class="news-title">AI视频工具市场报告：用户规模突破亿级，创作者工具迎来爆发</h3>
+                    <p class="news-excerpt">据最新行业白皮书显示，2026年全球AI视频工具用户规模已突破一亿人次，其中内容创作者占比高达七成，AI视频软件正在重塑视频内容生产链路。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+                <!-- 资讯卡片3 -->
+                <article class="news-card">
+                    <span class="news-date">2026-02-05</span>
+                    <h3 class="news-title">AIGC时代内容版权如何保护？AI视频标注新规正式落地</h3>
+                    <p class="news-excerpt">多部门联合发布AIGC内容标识新规，要求AI生成的视频内容必须添加明显且不可篡改的数字水印，以保护原创作者合法权益，为行业健康发展保驾护航。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+                <!-- 资讯卡片4 -->
+                <article class="news-card">
+                    <span class="news-date">2026-01-28</span>
+                    <h3 class="news-title">AI视频在影视预制作中的应用：从分镜设计到预演全流程解析</h3>
+                    <p class="news-excerpt">从概念设计、分镜脚本生成到动态预演，AI视频软件正逐步渗透影视制作的前期环节，为主创团队提供低成本、高迭代效率的预可视化全新方案。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+                <!-- 资讯卡片5 -->
+                <article class="news-card">
+                    <span class="news-date">2026-01-20</span>
+                    <h3 class="news-title">从剧本到成片：AI驱动的一站式视频工作流全面解析</h3>
+                    <p class="news-excerpt">融合文案生成、镜头匹配、配乐合成、语音解说等能力的一站式AI视频工作流正在普及，内容创作者的生产效率较传统模式提升十倍以上，且创意表达更加自由。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+                <!-- 资讯卡片6 -->
+                <article class="news-card">
+                    <span class="news-date">2026-01-08</span>
+                    <h3 class="news-title">全球AI视频软件市场动态：头部品牌加速整合，垂直赛道涌现新锐</h3>
+                    <p class="news-excerpt">2026年初全球AI视频软件市场持续升温，头部企业通过技术收购加速能力整合，同时面向特定行业场景的新锐产品不断涌现，推动整个生态体系走向成熟。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+            </div>
+        </div>
+    </section>
+    <!-- ==================== 常见问题 FAQ ==================== -->
+    <section class="faq-section" id="section-faq">
+        <div class="container">
+            <div class="section-head">
+                <h2>常见问题解答</h2>
+                <p class="subtitle">关于AI视频软件，你想知道的都在这里</p>
+            </div>
+            <div class="faq-list">
+                <!-- FAQ1 -->
+                <div class="faq-card active">
+                    <div class="faq-question">
+                        <span class="faq-icon"><i class="fas fa-question-circle"></i></span>
+                        <h3>AI视频软件与传统剪辑软件的核心差异在哪里？</h3>
+                        <span class="faq-toggle">⌄</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <ul>
+                                <li>AI视频软件基于深度学习模型，能够自动完成镜头识别、智能拼接和场景分割。</li>
+                                <li>传统软件依赖手动操作时间轴，而AI工具通过自然语言即可驱动剪辑过程。</li>
+                                <li>AI软件内置智能审美评估系统，可根据视频类型自动匹配最佳剪辑节奏。</li>
+                                <li>传统软件的渲染速度受限于本地硬件，AI软件多采用云端算力分发。</li>
+                                <li>AI视频软件大幅降低了专业视频创作的技术门槛，让非专业人士也能高效产出。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- FAQ2 -->
+                <div class="faq-card">
+                    <div class="faq-question">
+                        <span class="faq-icon"><i class="fas fa-lightbulb"></i></span>
+                        <h3>当前AI视频软件在影视行业有哪些切实应用？</h3>
+                        <span class="faq-toggle">⌄</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <ul>
+                                <li>在前期环节，AI视频软件用于快速生成概念预演片，辅助导演阐述镜头语言。</li>
+                                <li>在剪辑阶段，AI可基于剧本对白和情绪曲线辅助粗剪，有效缩短制作周期。</li>
+                                <li>视觉特效部门利用AI进行逐帧抠像、降噪及风格转换，提高后期制作精密度。</li>
+                                <li>部分流媒体平台利用AI视频工具批量生成预告片的花絮与多语言版本。</li>
+                                <li>在虚拟制片中，AI视频软件与实时渲染引擎结合，打造沉浸式数字场景。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- FAQ3 -->
+                <div class="faq-card">
+                    <div class="faq-question">
+                        <span class="faq-icon"><i class="fas fa-history"></i></span>
+                        <h3>AI视频生成技术经历了哪些关键发展阶段？</h3>
+                        <span class="faq-toggle">⌄</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <ul>
+                                <li>早期阶段以传统图像处理与合成技术为主，视频生成多依赖人工设定关键帧。</li>
+                                <li>2016年GAN生成对抗网络的应用使AI能够自主生成视频图像内容。</li>
+                                <li>2020年Transformer架构引入视频领域，开启大规模预训练为基础的生成新范式。</li>
+                                <li>2023年扩散模型成为主流，大幅提升视频生成的真实感与帧间连贯性。</li>
+                                <li>当前阶段多模态大模型实现「文本-音频-视频」联合生成，一站式创作成为现实。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- FAQ4 -->
+                <div class="faq-card">
+                    <div class="faq-question">
+                        <span class="faq-icon"><i class="fas fa-copyright"></i></span>
+                        <h3>使用AI视频软件创作的素材版权如何保障？</h3>
+                        <span class="faq-toggle">⌄</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <ul>
+                                <li>主流AI视频软件内置版权合规检查系统，自动标注素材来源与授权范围。</li>
+                                <li>企业版通常附带完整的商用授权协议，可追溯每个素材的授权链路。</li>
+                                <li>针对用户生成内容，平台会提供数字水印与独创性声明工具，辅助快速确权。</li>
+                                <li>AI软件的训练数据日趋透明，多家厂商已公开数据来源白皮书，降低侵权风险。</li>
+                                <li>建议用户在正式商用前，通过平台的「版权检测」功能扫描成片中的受保护素材。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- FAQ5 -->
+                <div class="faq-card">
+                    <div class="faq-question">
+                        <span class="faq-icon"><i class="fas fa-chart-line"></i></span>
+                        <h3>AI视频软件对短视频行业的内容生态有何影响？</h3>
+                        <span class="faq-toggle">⌄</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <ul>
+                                <li>内容供给端出现爆发式增长，AI辅助创作让中小创作者也能保持高频更新。</li>
+                                <li>同质化风险上升，海量AI生成内容促使平台强化原创识别与流量分配干预。</li>
+                                <li>专业机构开始运用AI进行用户画像联动创作，实现内容风格的实时调优。</li>
+                                <li>AI视频工具降低了多平台分发成本，一鱼多吃策略成为常态。</li>
+                                <li>内容合规审核面临新挑战，AI生成内容的标识追溯机制正在加速普及。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- FAQ6 -->
+                <div class="faq-card">
+                    <div class="faq-question">
+                        <span class="faq-icon"><i class="fas fa-vr-cardboard"></i></span>
+                        <h3>未来AI视频软件将如何与AR/VR技术融合？</h3>
+                        <span class="faq-toggle">⌄</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <ul>
+                                <li>AI将自动生成高精度的3D场景视频，为VR设备提供定制化沉浸式内容。</li>
+                                <li>AR眼镜的实时影像增强，可借助AI视频软件实现画面补全与智能重构。</li>
+                                <li>结合SLAM定位与AI视频合成，真实世界的数字孪生内容将大规模出现。</li>
+                                <li>AI驱动的虚拟导览、历史场景还原，将在文旅和教育场景迎来落地爆发。</li>
+                                <li>未来AI视频软件将构成元宇宙内容生产的基础工具链，连接虚拟与现实世界。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ==================== 评论留言 ==================== -->
+    <section class="comment-section" id="section-comment">
+        <div class="container">
+            <div class="section-head">
+                <h2>用户评论</h2>
+                <p class="subtitle">看看大家怎么说</p>
+                <div class="comment-head-divider"></div>
+            </div>
+            <div class="comment-container">
+                <!-- 左侧表单 -->
+                <div class="comment-form-wrap">
+                    <div class="comment-form-card">
+                        <input type="text" placeholder="你的昵称" maxlength="20">
+                        <textarea placeholder="写下你对本站剧集、功能的看法与建议..."></textarea>
+                        <button class="btn btn-primary">↑ 发布留言</button>
+                    </div>
+                </div>
+                <!-- 右侧评论列表 -->
+                <div class="comment-list-wrap">
+                    <div class="comment-list" id="commentList"></div>
+                    <div class="comment-more">↓ 向下滑动查看更多留言</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ==================== 页脚 ==================== -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-links">
+                <a href="#">关于我们</a>
+                <a href="#">隐私政策</a>
+                <a href="#">服务条款</a>
+                <a href="#">帮助中心</a>
+                <a href="#">联系客服</a>
+            </div>
+            <div class="footer-divider"></div>
+            <p class="footer-copyright">© 2026 AI视频软件 · 智能视频创作平台 · 版权所有</p>
+            <p class="footer-disclaimer">免责声明：本站所有内容仅供参考，不构成任何专业建议。用户在使用AI视频软件过程中应遵守相关法律法规，尊重版权与隐私。本站保留所有权利。</p>
+        </div>
+    </footer>
+    <!-- ==================== 结构化数据 ==================== -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "FAQPage",
+                    "mainEntity": [
+                        {
+                            "@type": "Question",
+                            "name": "AI视频软件与传统剪辑软件的核心差异在哪里？",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "AI视频软件基于深度学习模型，能够自动完成镜头识别、智能拼接和场景分割。传统软件依赖手动操作时间轴，而AI工具通过自然语言即可驱动剪辑过程。AI软件内置智能审美评估系统，可根据视频类型自动匹配最佳剪辑节奏。传统软件的渲染速度受限于本地硬件，AI软件多采用云端算力分发。AI视频软件大幅降低了专业视频创作的技术门槛，让非专业人士也能高效产出。"
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "当前AI视频软件在影视行业有哪些切实应用？",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "在前期环节，AI视频软件用于快速生成概念预演片，辅助导演阐述镜头语言。在剪辑阶段，AI可基于剧本对白和情绪曲线辅助粗剪，有效缩短制作周期。视觉特效部门利用AI进行逐帧抠像、降噪及风格转换，提高后期制作精密度。部分流媒体平台利用AI视频工具批量生成预告片的花絮与多语言版本。在虚拟制片中，AI视频软件与实时渲染引擎结合，打造沉浸式数字场景。"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "@type": "VideoObject",
+                    "name": "AI视频创作零基础入门指南",
+                    "description": "从软件下载到首个成片输出，带你快速熟悉核心界面与基础操作。",
+                    "thumbnailUrl": "https://example.com/thumb1.jpg",
+                    "uploadDate": "2026-02-10T10:00:00+08:00",
+                    "duration": "PT12M30S"
+                },
+                {
+                    "@type": "Article",
+                    "headline": "2026年AI视频生成技术迎来新突破，文本直出4K影片成为现实",
+                    "description": "最新一代AI视频生成模型在语义理解与画面一致性上取得跨越式进展。",
+                    "datePublished": "2026-02-18T08:00:00+08:00",
+                    "author": { "@type": "Organization", "name": "AI视频软件资讯中心" }
+                }
+            ]
+        }
+    </script>
+    <script>
+        // ========== 粒子背景效果 ==========
+        (function() {
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height, particles = [];
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+            const colors = ['#6C5CE7', '#00B894', '#A29BFE', '#55EFC4'];
+            const particleCount = Math.min(80, Math.floor(width * height / 20000));
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.3,
+                    vy: (Math.random() - 0.5) * 0.3,
+                    r: Math.random() * 2.5 + 0.5,
+                    color: colors[Math.floor(Math.random() * colors.length)]
+                });
+            }
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                particles.forEach((p, i) => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.globalAlpha = 0.5;
+                    ctx.fill();
+                    // 连接线
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const p2 = particles[j];
+                        const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                        if (dist < 120) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.strokeStyle = p.color;
+                            ctx.globalAlpha = 0.15 * (1 - dist / 120);
+                            ctx.lineWidth = 0.6;
+                            ctx.stroke();
+                        }
+                    }
+                });
+                ctx.globalAlpha = 1;
+                requestAnimationFrame(draw);
+            }
+            draw();
+            // 移动端隐藏粒子效果
+            if (window.innerWidth < 768) {
+                canvas.style.display = 'none';
+            }
+        })();
+        // ========== 导航栏移动端切换 ==========
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+        navToggle.addEventListener('click', function() {
+            navMenu.classList.toggle('open');
+        });
+        // 点击导航链接后自动关闭菜单
+        navMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function() {
+                navMenu.classList.remove('open');
+            });
+        });
+        // ========== FAQ手风琴交互 ==========
+        const faqCards = document.querySelectorAll('.faq-card');
+        faqCards.forEach(card => {
+            const question = card.querySelector('.faq-question');
+            question.addEventListener('click', function() {
+                if (card.classList.contains('active')) {
+                    card.classList.remove('active');
+                    return;
+                }
+                faqCards.forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+            });
+        });
+        // ========== 评论数据与渲染 ==========
+        const comments = [
+            { name: '夜空追剧人', time: '2026-02-20 14:32', tag: '热议', thumbs: 256, replies: 12, text: '这个www.17c.在线观看太强大了！一键成片功能简直神奇，我从录制到发布只用了5分钟，而且画质完全无损！' },
+            { name: '剪辑小能手', time: '2026-02-20 12:08', tag: '好评', thumbs: 102, replies: 5, text: '自动字幕准确率感人！我普通话带点方言口音居然都识别得挺准，再也不用手动逐行调整字幕了。' },
+            { name: '影视煎饼侠', time: '2026-02-20 09:45', tag: '观点', thumbs: 88, replies: 7, text: 'AI数字人播报确实省了上镜的麻烦，但表情自然度还有提升空间，期待后续版本更新。' },
+            { name: '喵星人剪辑师', time: '2026-02-19 22:30', tag: '催更', thumbs: 321, replies: 23, text: '求手机端同步上线！现在用电脑剪出来还得传到手机审核，效率打了折扣，团队快点适配呀！' },
+            { name: '老王聊影视', time: '2026-02-19 18:20', tag: '理性', thumbs: 45, replies: 3, text: '多语言翻译功能真的顶，我做的美食视频用AI配了英日韩字幕，海外播放量直接涨了40%。' },
+            { name: '小白的剪辑日记', time: '2026-02-19 16:55', tag: '热门', thumbs: 190, replies: 15, text: '模板库太丰富了，稍微改改就能用。商用授权页面写得很清楚，对于我这种新人非常友好。' },
+            { name: '动画枫', time: '2026-02-19 13:10', tag: '讨论', thumbs: 67, replies: 9, text: '风格迁移功能太酷了！把旅行Vlog转成动漫风格，发朋友圈被问爆了哈哈。' },
+            { name: '视频创作营', time: '2026-02-19 11:02', tag: '精彩', thumbs: 534, replies: 41, text: '我这周用AI视频软件做了20条客户案例视频，老板直接傻了，效率提升不是一点点。' },
+            { name: '一勺池塘', time: '2026-02-19 08:27', tag: '好评', thumbs: 78, replies: 2, text: '界面设计得很干净，没有复杂的功能堆砌，布局对新手非常友好，教程也很清晰。' },
+            { name: '清风徐来', time: '2026-02-18 23:44', tag: '催更', thumbs: 149, replies: 11, text: '希望增加多人协作功能，我们团队现在还是各自剪辑再合片，效率太低啦。' },
+            { name: '虚拟制造者', time: '2026-02-18 21:15', tag: '热议', thumbs: 93, replies: 6, text: '虚拟制片领域也用上了AI视频软件，预演环节省了不少成本，这个方向以后肯定大有可为。' },
+            { name: '夜幕星河', time: '2026-02-18 17:33', tag: '观点', thumbs: 210, replies: 18, text: 'AI视频软件确实是趋势，但随之而来的版权标识别问题也需要重视，希望平台继续完善。' },
+            { name: '搞机小王子', time: '2026-02-18 15:20', tag: '理性', thumbs: 31, replies: 4, text: '渲染速度还得看云服务，本地电脑配置不高，用了云端之后4K导出基本没等过，体验很好。' },
+            { name: '追光的人', time: '2026-02-18 11:14', tag: '讨论', thumbs: 55, replies: 2, text: '老照片修复成动态视频效果很惊艳，给外婆看了她年轻时的照片动起来，她特别感动。' },
+            { name: '小橙子爱追剧', time: '2026-02-18 09:06', tag: '好评', thumbs: 142, replies: 8, text: '抽帧智能识别字幕位置这个功能太实用了，处理起来省心，画质也保持得很好。' },
+            { name: '星海拾贝', time: '2026-02-17 22:51', tag: '热议', thumbs: 87, replies: 5, text: 'AI视频软件批量生成短视频的能力真不是盖的，矩阵号运营效率提升十倍，就是内容同质化要小心。' },
+            { name: '苏格拉不吃底', time: '2026-02-17 19:42', tag: '热门', thumbs: 201, replies: 17, text: '用AI视频做了一个纪录片风格的短片，叙事节奏和配乐衔接都非常到位，AI审美进步很大。' },
+            { name: '异乡人', time: '2026-02-17 16:18', tag: '催更', thumbs: 76, replies: 3, text: '希望支持更多方言的字幕识别，现在粤语和四川话识别还不够精准，其他都很好用！' },
+            { name: '柠檬不萌', time: '2026-02-17 13:35', tag: '讨论', thumbs: 42, replies: 6, text: '字幕翻译功能比传统翻译引擎自然多了，AI能结合语境调整语气，海外观众反馈不错。' },
+            { name: '技术宅阿天', time: '2026-02-17 10:56', tag: '理性', thumbs: 65, replies: 4, text: '从专业角度来看，AI视频软件在色彩还原和细节保持上已经超过了很多专业剪辑软件。' },
+            { name: '喝咖啡的剪辑师', time: '2026-02-16 22:19', tag: '热门', thumbs: 378, replies: 29, text: '一周内用AI产出30条视频，帮公司完成了月度内容KPI，这效率属实惊人。' },
+            { name: '北岛有只猫', time: '2026-02-16 19:48', tag: '好评', thumbs: 76, replies: 5, text: '模板库更新频率很快，紧跟热点，不会让人觉得千篇一律，这个好评给团队。' },
+            { name: '影视老炮儿', time: '2026-02-16 16:31', tag: '观点', thumbs: 98, replies: 8, text: 'AI软件做的分镜预演对我们前期拍摄帮助很大，虽然还有进步空间，但值得期待。' },
+            { name: '风中的沉默', time: '2026-02-16 13:25', tag: '讨论', thumbs: 51, replies: 2, text: 'AI视频软件能否真正替代剪辑师？我觉得不可能，它解放的是重复劳动，创意还得靠人。' },
+            { name: '漫哥说电影', time: '2026-02-16 10:52', tag: '热议', thumbs: 246, replies: 21, text: 'AI视频创作大赛我参加了！用这个工具快速做出了参赛作品，还拿了入围奖，开心！' },
+            { name: '追风少年', time: '2026-02-15 21:36', tag: '催更', thumbs: 88, replies: 7, text: '多端同步功能还要加强，iPad上编辑的工程文件回电脑打开偶尔卡顿，优化一下吧。' },
+            { name: '月半小萌新', time: '2026-02-15 18:22', tag: '好评', thumbs: 61, replies: 4, text: 'AI语音配音的音色越来越自然了，而且可以调节的情感范围很宽，做解说视频很合适。' },
+            { name: '魔都浪子', time: '2026-02-15 15:05', tag: '讨论', thumbs: 93, replies: 6, text: 'AI视频风格迁移让我想起梵高的画，转成油画风格后画面特别有感染力。' },
+            { name: '午后清茶', time: '2026-02-15 11:47', tag: '理性', thumbs: 37, replies: 1, text: '新手教程非常详尽，让我从零开始掌握了AI视频剪辑，现在每周都能稳定更新视频。' },
+            { name: '爱电影的波波', time: '2026-02-15 08:30', tag: '热议', thumbs: 154, replies: 12, text: '对比了好几款AI视频工具，最后还是回来了，综合体验确实最好，尤其云端渲染速度给力。' },
+            { name: '山间听雨', time: '2026-02-14 23:08', tag: '精彩', thumbs: 112, replies: 3, text: '用AI视频软件给爸妈制作了结婚纪念日的回忆录，他们看完眼眶都湿了，这是一份有温度的礼物。' },
+            { name: '设计小站', time: '2026-02-14 20:44', tag: '讨论', thumbs: 49, replies: 5, text: '字幕库支持自定义字体和样式，这一点对设计师来说太友好了，品牌感很容易统一。' },
+            { name: '程序猿阿凯', time: '2026-02-14 16:33', tag: '理性', thumbs: 84, replies: 9, text: '用过十几个AI相关工具，这个产品的稳定性和性能优化做得挺出色，基本没有崩溃过。' },
+            { name: '左岸咖啡', time: '2026-02-14 12:20', tag: '催更', thumbs: 67, replies: 2, text: '希望移动端也加入智能剪辑功能，现在手机拍摄的记录素材还是需要回电脑处理。' },
+            { name: '笑看风云', time: '2026-02-13 22:55', tag: '热门', thumbs: 296, replies: 24, text: '我这个小团队靠着AI视频软件，一个月完成了过去三个月的产量，全员提前下班。' },
+            { name: '迷路的星星', time: '2026-02-13 19:36', tag: '好评', thumbs: 72, replies: 4, text: '里面内置的素材库分类很清楚，很容易找到合适的背景音乐，版权方面也放心。' },
+            { name: '东篱把酒', time: '2026-02-13 15:45', tag: '讨论', thumbs: 33, replies: 1, text: '用AI视频工具做城市宣传片效果居然不错，航拍素材通过AI剪辑后节奏很带感。' },
+            { name: '奔跑的蜗牛', time: '2026-02-13 10:38', tag: '热议', thumbs: 143, replies: 11, text: 'AI自动生成的短视频脚本+剪辑一条龙，对于刚起步创作者真是福音，省心省力。' },
+            { name: '糖醋小排', time: '2026-02-13 08:19', tag: '好评', thumbs: 56, replies: 3, text: '这个平台的上手速度真的快，不需要看太多教程就能开始创作，对新手太友好了。' },
+            { name: '自由的鱼', time: '2026-02-12 22:03', tag: '理性', thumbs: 41, replies: 2, text: 'AI视频软件在特定类型的视频上表现确实出色，但也不能忽视人工创意的不可替代性。' },
+            { name: '咖啡加点盐', time: '2026-02-12 18:42', tag: '精彩', thumbs: 128, replies: 9, text: '用AI修复了一段老旧的家庭录像，效果出奇地好，那种模糊的回忆突然变得清晰起来。' },
+            { name: '云端漫步者', time: '2026-02-12 14:27', tag: '热门', thumbs: 232, replies: 19, text: '影视飓风一样的频道终于有了高效视频工具，更新频率上去了，粉丝也涨得快。' },
+            { name: '青山不改', time: '2026-02-12 11:56', tag: '催更', thumbs: 58, replies: 6, text: '希望增加更多AI人物形象，特别是古风形象，做历史科普视频很需要。' },
+            { name: '黑猫警长', time: '2026-02-12 09:21', tag: '好评', thumbs: 63, replies: 4, text: '视频成片质感相当不错，客户看到成片都说我们升级了制作水平，真是高性价比。' },
+            { name: '微光城市', time: '2026-02-11 21:47', tag: '理性', thumbs: 77, replies: 5, text: '从效率角度看，AI视频软件是创作者的好帮手，但务必记得给AI生成内容加标注，尊重知情权。' },
+            { name: '花火', time: '2026-02-11 18:13', tag: '讨论', thumbs: 102, replies: 8, text: 'AI视频软件会不会让视频行业越来越卷？我倒觉得是门槛降低，更多人能表达自己的创意了。' },
+            { name: '一颗小豆丁', time: '2026-02-11 14:35', tag: '热议', thumbs: 144, replies: 10, text: '视频AI时代来了，我这种手残党也能做出好看的Vlog，以前总觉得剪辑是高手的专属。' },
+            { name: '南方有嘉木', time: '2026-02-11 10:59', tag: '热门', thumbs: 189, replies: 16, text: '用AI视频软件搞定了公司年会的开场视频，同事们都以为外包做的，效果好极了！' },
+            { name: '十月的风', time: '2026-02-11 08:06', tag: '好评', thumbs: 52, replies: 2, text: 'AI视频软件的图文成片功能很实用，输入文案就能生成脚本+分镜，效率翻倍。' }
+        ];
+        // 时间降序排序
+        comments.sort(function(a, b) {
+            return new Date(b.time) - new Date(a.time);
+        });
+        const commentList = document.getElementById('commentList');
+        const tagIcons = { '热议': '🔥', '理性': '💡', '热门': '⚡', '观点': '💬', '精彩': '✨', '讨论': '🎯', '催更': '⏰', '好评': '👍' };
+        comments.forEach(function(c) {
+            const card = document.createElement('div');
+            card.className = 'comment-card';
+            card.innerHTML = `
+                <div class="comment-header">
+                    <div class="comment-avatar">${c.name.charAt(0)}</div>
+                    <span class="comment-username">${c.name}</span>
+                    <span class="comment-time">${c.time}</span>
+                </div>
+                <div class="comment-tags"><span class="tag">${tagIcons[c.tag] || ''} ${c.tag}</span></div>
+                <p class="comment-text">${c.text}</p>
+                <div class="comment-footer">
+                    <button class="reply-btn">回复</button>
+                    <span>👍 ${c.thumbs}</span>
+                    <span>💬 ${c.replies}</span>
+                </div>
+            `;
+            commentList.appendChild(card);
+        });
+    </script>
+</body>
+</html>
